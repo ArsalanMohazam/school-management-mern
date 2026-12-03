@@ -29,6 +29,7 @@ import {
   EyeOff,
   LogIn,
   Lock,
+  ShieldCheck,
 } from "lucide-react";
 import { Bar, Doughnut } from "react-chartjs-2";
 import {
@@ -106,12 +107,14 @@ const navItems = [
   },
   { label: "Settings", path: "/settings", icon: Settings, roles: ["admin"] },
 ];
+
 function Login({ onLogin }) {
   const [email, setEmail] = useState(""),
     [password, setPassword] = useState(""),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+
   async function submit(e) {
     e.preventDefault();
     setBusy(true);
@@ -129,104 +132,107 @@ function Login({ onLogin }) {
       setBusy(false);
     }
   }
+
   return (
     <div className="login-shell">
-      <div className="login-card">
-        <div className="brand-mark">
-          <School size={25} />
+      <div className="login-visual">
+        <div className="login-visual-glow one" />
+        <div className="login-visual-glow two" />
+        <div className="login-visual-inner">
+          <div className="visual-brand">
+            <div className="brand-mark small">
+              <School size={20} />
+            </div>
+            <div>
+              <b>EduSphere</b>
+              <span>School Management ERP</span>
+            </div>
+          </div>
+
+          <p className="visual-eyebrow">NEXT-GEN CAMPUS WORKSPACE</p>
+          <h2>Manage Your School Smarter With EduSphere</h2>
+          <p className="visual-copy">
+            Streamline admissions, attendance, fee collection, timetables,
+            examinations, and Gemini-powered academic assistance in one unified
+            portal.
+          </p>
+
+          <div className="visual-highlights">
+            <div className="visual-chip">
+              <ShieldCheck size={16} />
+              <span>Role-Based Access (Admin, Teacher, Student, Parent)</span>
+            </div>
+            <div className="visual-chip">
+              <Sparkles size={16} />
+              <span>AI Teaching &amp; Learning Assistant</span>
+            </div>
+          </div>
         </div>
+      </div>
 
-        <p className="eyebrow">EDUSPHERE SCHOOL ERP</p>
-        <h1>Welcome back</h1>
-        <p className="muted">Sign in to your learning workspace.</p>
+      <div className="login-pane">
+        <div className="login-card">
+          <p className="eyebrow">EDUSPHERE SCHOOL ERP</p>
+          <h1>Welcome back</h1>
+          <p className="muted">Please sign in to access your workspace.</p>
 
-        <form onSubmit={submit}>
-          <label>Email address</label>
+          <form onSubmit={submit} className="login-form">
+            <div className="field-group">
+              <label htmlFor="login-email">Email address</label>
+              <div className="input-box">
+                <UserRound size={18} className="field-icon" />
+                <input
+                  id="login-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email"
+                  required
+                />
+              </div>
+            </div>
 
-          <div style={{ position: "relative", marginBottom: "16px" }}>
-            <UserRound
-              size={19}
-              style={{
-                position: "absolute",
-                left: "14px",
-                top: "50%",
-                transform: "translateY(-50%)",
-                color: "#64748b",
-              }}
-            />
+            <div className="field-group">
+              <label htmlFor="login-password">Password</label>
+              <div className="input-box">
+                <Lock size={18} className="field-icon" />
+                <input
+                  id="login-password"
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
+                  className="has-toggle"
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="password-toggle"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
+            </div>
 
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email"
-              style={{ paddingLeft: "42px", width: "100%" }}
-              required
-            />
-          </div>
-
-          <label>Password</label>
-
-          <div style={{ position: "relative", marginBottom: "20px" }}>
-            <Lock
-              size={19}
-              style={{
-                position: "absolute",
-                left: "14px",
-                top: "50%",
-                transform: "translateY(-50%)",
-                color: "#64748b",
-              }}
-            />
-
-            <input
-              type={showPassword ? "text" : "password"}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter your password"
-              style={{
-                paddingLeft: "42px",
-                paddingRight: "45px",
-                width: "100%",
-              }}
-              required
-            />
-
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              style={{
-                position: "absolute",
-                right: "12px",
-                top: "50%",
-                transform: "translateY(-50%)",
-                background: "transparent",
-                border: "none",
-                cursor: "pointer",
-                color: "#64748b",
-                padding: "4px",
-              }}
-              aria-label={showPassword ? "Hide password" : "Show password"}
-            >
-              {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+            <button className="primary full login-submit" disabled={busy}>
+              <LogIn size={18} />
+              <span>{busy ? "Signing in…" : "Sign in to portal"}</span>
             </button>
-          </div>
+          </form>
 
-          <button className="primary full" disabled={busy}>
-            <LogIn size={18} style={{ marginRight: "8px" }} />
-            {busy ? "Signing in…" : "Sign in to portal"}
-          </button>
-        </form>
+          {error && <p className="error">{error}</p>}
 
-        {error && <p className="error">{error}</p>}
-
-        <p className="muted" style={{ marginTop: "20px", fontSize: "13px" }}>
-          Don't have an account? Contact your school administrator.
-        </p>
+          <p className="muted login-footer-note">
+            Don&apos;t have an account? Contact your school administrator.
+          </p>
+        </div>
       </div>
     </div>
   );
 }
+
 function App() {
   const [user, setUser] = useState(null),
     [loading, setLoading] = useState(true),
@@ -464,6 +470,8 @@ function Dashboard({ user }) {
                 ],
               }}
               options={{
+                responsive: true,
+                maintainAspectRatio: false,
                 cutout: "76%",
                 plugins: { legend: { position: "bottom" } },
               }}
